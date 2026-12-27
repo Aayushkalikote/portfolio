@@ -1,5 +1,7 @@
 # Portfolio
 
+![Portfolio visitors](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Faayush-portfolio.goatcounter.com%2Fcounter%2FTOTAL.json&query=%24.count&label=portfolio%20visitors&color=blue)
+
 My personal portfolio: a ChatGPT-style page where visitors ask about my work and get answers.
 There is no AI behind it. Every answer is written ahead of time, and the question is matched to a topic by keywords, so it costs nothing to run.
 

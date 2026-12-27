@@ -56,6 +56,12 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .side .projects img { width: 20px; height: 20px; border-radius: 5px; }
 .side .projects .dot { margin-left: auto; width: 6px; height: 6px; }
 .side .projects .dot.oss { background: var(--acc); }
+.stars { font-size: 12px; font-weight: 500; color: #d97706; white-space: nowrap; }
+[data-theme="dark"] .stars { color: #fbbf24; }
+.side .stars { margin-left: auto; }
+.side .stars:not([hidden]) + .dot { display: none; }
+.phead a.stars { margin-left: 4px; }
+.phead a.stars:hover { text-decoration: underline; }
 .side-foot { margin-top: auto; padding: 12px 4px 2px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 10px; }
 .avatar.md { width: 36px; height: 36px; }
 .me-text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
@@ -96,6 +102,20 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .hero { flex: 1; display: grid; place-content: center; justify-items: center; text-align: center; padding: 16px; gap: 6px; }
 .hero h1 { margin: 12px 0 0; font-size: 28px; font-weight: 600; letter-spacing: -.02em; }
 .hero p { margin: 0 0 16px; color: var(--tx2); max-width: 420px; }
+.visits {
+  position: relative; display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px;
+  margin-top: 16px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 22px;
+  background: var(--card); color: var(--tx2); font: inherit; font-size: 13px; cursor: pointer;
+  transition: border-color .2s, transform .2s;
+}
+.visits:hover { border-color: var(--acc); transform: translateY(-2px); }
+.visits:active { transform: scale(.97); }
+.visits .hi { color: var(--acc); font-weight: 500; }
+.odo { display: inline-flex; align-items: center; margin-left: 4px; color: var(--tx); font: 500 14px/24px var(--mono); }
+.digit { height: 24px; width: 18px; margin: 0 1px; overflow: hidden; border-radius: 5px; background: var(--user); text-align: center; }
+.digit b { display: block; width: 18px; font-weight: 500; word-spacing: 18px; transform: translateY(calc(var(--d) * -24px)); }
+.star { position: absolute; left: 50%; top: 50%; color: #fbbf24; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .visits { transition: none; } }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .chip {
   padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px;

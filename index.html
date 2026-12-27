@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Aayush Kalikote · Software Engineer (PHP, Laravel, WordPress)</title>
-<meta name="description" content="Aayush Kalikote is a software engineer in Kathmandu, Nepal, building with PHP, Laravel and WordPress. He works on WP Travel Engine and Altus AI, and made Transtrix and DropBridge.">
+<meta name="description" content="Aayush Kalikote is a software engineer in Kathmandu, Nepal, building with PHP, Laravel and WordPress. He works on WP Travel Engine and Altus AI, and made Transtrix, DropBridge and OpenGameHub.">
 <meta name="author" content="Aayush Kalikote">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Aayush Kalikote · Software Engineer">
-<meta property="og:description" content="PHP, Laravel and WordPress engineer in Kathmandu. WP Travel Engine, Altus AI, Transtrix and DropBridge.">
+<meta property="og:description" content="PHP, Laravel and WordPress engineer in Kathmandu. WP Travel Engine, Altus AI, Transtrix, DropBridge and OpenGameHub.">
 <meta property="og:image" content="assets/profile.jpg">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="assets/profile.jpg">
@@ -43,7 +43,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/chat.css?v=12">
+<link rel="stylesheet" href="css/chat.css?v=15">
 </head>
 <body>
 
@@ -74,8 +74,9 @@
 
     <p class="label">Open source</p>
     <nav class="quick projects">
-      <button data-ask="Tell me about DropBridge"><img src="assets/dropbridge-icon.svg" alt="">DropBridge<i class="dot oss"></i></button>
+      <button data-ask="Tell me about DropBridge"><img src="assets/dropbridge-icon.svg" alt="">DropBridge<span class="stars" data-stars="dropbridge" hidden></span><i class="dot oss"></i></button>
       <button data-ask="Tell me about Transtrix"><img src="assets/transtrix-icon.svg" alt="">Transtrix<i class="dot oss"></i></button>
+      <button data-ask="Tell me about OpenGameHub"><img src="assets/opengamehub-icon.png" alt="">OpenGameHub<span class="stars" data-stars="opengamehub" hidden></span><i class="dot oss"></i></button>
     </nav>
 
     <div class="side-foot">
@@ -139,6 +140,7 @@
       <h1>Hey, I'm Aayush.</h1>
       <p>Software Engineer in Kathmandu. Ask anything about my work, or type <code>/</code> for commands.</p>
       <div class="chips" id="suggest"></div>
+      <button class="visits" id="visits" type="button"><span id="visitsText">Glad you're here</span><span class="hi" id="visitsHi" role="status">Say hi 👋</span></button>
     </section>
 
     <section class="thread" id="thread" role="log" aria-live="polite" aria-label="Conversation"></section>
@@ -154,7 +156,7 @@
   </main>
 </div>
 
-<script type="module" src="js/chat.js"></script>
+<script type="module" src="js/chat.js?v=15"></script>
 <script data-goatcounter="https://aayush-portfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

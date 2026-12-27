@@ -121,6 +121,7 @@ function play(r) {
     textEl.classList.remove("typing");
 
     msg.querySelector(".blocks").innerHTML = r.html;
+    paintStars();
     msg.querySelector(".follow").innerHTML = r.followUps.map(f =>
       '<button class="chip" data-ask="' + f + '">' + f + "</button>").join("");
     msg.classList.add("done");
@@ -242,5 +243,74 @@ function toggleTheme(btn) {
 document.addEventListener("keydown", e => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); q.focus(); }
 });
+
+/* ---------- live GitHub stars ---------- */
+
+const stars = {}; // project id -> count; until one loads, its [data-stars] elements stay hidden
+
+function paintStars() {
+  document.querySelectorAll("[data-stars]").forEach(n => {
+    const count = stars[n.dataset.stars];
+    if (count == null) return;
+    n.textContent = "★ " + count.toLocaleString("en");
+    n.title = count + " GitHub star" + (count === 1 ? "" : "s");
+    n.setAttribute("aria-label", n.title);
+    n.hidden = false;
+  });
+}
+
+function loadStars(id, path) {
+  fetch("https://api.github.com/" + path)
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(data => {
+      stars[id] = [].concat(data).reduce((sum, repo) => sum + repo.stargazers_count, 0); // one repo, or every repo in an organization
+      paintStars();
+    })
+    .catch(() => {}); // offline or rate limited: no count is shown
+}
+loadStars("dropbridge", "repos/Aayushkalikote/DropBridge");
+loadStars("opengamehub", "orgs/OpenGameHub/repos?per_page=100");
+
+/* ---------- visitor count ---------- */
+
+const visits = $("#visits");
+
+function rollDigits() {
+  if (reduceMotion) return;
+  visits.querySelectorAll(".digit b").forEach((b, i) =>
+    b.animate([{ transform: "none" }, { transform: getComputedStyle(b).transform }],
+      { duration: 900 + i * 180, easing: "cubic-bezier(.2,.8,.2,1)" }));
+}
+
+function starBurst() {
+  if (reduceMotion) return;
+  for (let i = 0; i < 18; i++) {
+    const star = el("span", "star", "✦");
+    star.setAttribute("aria-hidden", "true");
+    visits.appendChild(star);
+    const angle = Math.random() * 2 * Math.PI, far = 60 + Math.random() * 90;
+    star.animate([
+      { transform: "translate(-50%, -50%) scale(.4)", opacity: 1 },
+      { transform: "translate(" + Math.cos(angle) * far + "px, " + Math.sin(angle) * far + "px) rotate(180deg) scale(1.3)", opacity: 0 }
+    ], { duration: 700 + Math.random() * 500, easing: "ease-out", fill: "forwards" }).onfinish = () => star.remove();
+  }
+}
+
+visits.addEventListener("click", () => {
+  $("#visitsHi").textContent = "Thank you for stopping by! 💙";
+  rollDigits();
+  starBurst();
+});
+
+// shortcut: GoatCounter caches this total for up to 4 hours, so the number is approximate; exact numbering needs its own counter backend.
+fetch("https://aayush-portfolio.goatcounter.com/counter/TOTAL.json")
+  .then(r => r.json())
+  .then(({ count }) => {
+    const n = (Number(count.replace(/\D/g, "")) + 1).toLocaleString("en"); // the total comes formatted with thousands separators
+    $("#visitsText").innerHTML = "You're around visitor <span class=\"sr\">#" + n + "</span><span class=\"odo\" aria-hidden=\"true\">#"
+      + n.replace(/\d/g, d => '<span class="digit"><b style="--d:' + d + '">0 1 2 3 4 5 6 7 8 9</b></span>') + "</span>";
+    rollDigits();
+  })
+  .catch(() => {}); // blocked or offline: the greeting in index.html stays
 
 q.focus();

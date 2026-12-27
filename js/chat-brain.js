@@ -29,6 +29,7 @@ const SPECIFIC = [
   ["altus",      ["altus", "ai", "llm", "rag", "gpt", "chatbot", "prompt", "openai"]],
   ["transtrix",  ["transtrix", "migration", "migrate", "migrating", "import", "export", "backup", "restore", "move a site", "wp cli"]],
   ["wpte",       ["wp travel engine", "travel engine", "wpte", "wordpress", "booking", "plugin", "payment", "payments"]],
+  ["opengamehub", ["opengamehub", "open game hub", "game hub", "gamehub", "game", "games", "puzzle", "puzzles", "play", "pic pop", "squish", "fold", "organization"]],
   ["dropbridge", ["dropbridge", "drop bridge", "airdrop", "quick share", "quickshare", "open source", "opensource", "oss", "rust", "side project", "side projects", "personal project", "personal projects", "android", "mac", "macos", "homebrew", "brew"]],
   ["contact",    ["contact", "email", "mail", "reach", "linkedin", "github", "wordpress org", "profile", "touch", "connect", "message", "phone", "call"]],
   ["hire",       ["hire", "hiring", "why", "pitch", "fit", "recruit", "available", "availability", "open to", "opportunities", "role", "roles"]],
@@ -68,6 +69,8 @@ export function classify(text) {
 const WPORG = "https://wordpress.org/plugins/wp-travel-engine/";
 const REPO = "https://github.com/Aayushkalikote/DropBridge";
 const TRANSTRIX = "https://wordpress.org/plugins/transtrix/";
+const GAMEHUB = "https://github.com/OpenGameHub";
+const GAMES = "https://opengamehub.github.io/";
 
 const PROJECTS = [
   {
@@ -134,6 +137,23 @@ const PROJECTS = [
       "Restore points for undo, WP-CLI commands with no request time limit, and a <code>transtrix_register_modules</code> hook"
     ],
     tags: ["PHP", "WordPress", "WP-CLI", "WooCommerce", "WP Travel Engine", "Migrations"]
+  },
+  {
+    id: "opengamehub", name: "OpenGameHub", tagline: "Open source games for the browser and Android", badge: "Open source · MIT",
+    icon: "assets/opengamehub-icon.png", cover: "assets/opengamehub-banner.jpg",
+    kind: "oss", url: GAMEHUB,
+    links: [["View on GitHub", GAMEHUB], ["Play Pic Pop", GAMES + "pic-pop/", true], ["Play Squish", GAMES + "squish/", true],
+            ["Play Fold", GAMES + "fold/", true], ["Play Ten!", GAMES + "ten/", true]],
+    metrics: [["4", "games so far, more coming"], ["2", "platforms: browser & Android"], ["0", "ads or accounts"]],
+    blurb: "OpenGameHub is the GitHub organization he started for open source games that anyone can play or contribute to. Every game runs in the browser, has an Android app, and works offline. These four are only the start.",
+    pointsLabel: "Playable now",
+    points: [
+      "Pic Pop: swap and spin tiles to rebuild pictures, with 40 levels and an endless mode",
+      "Squish: trap jellies between two of the same colour and pop them all, with 30 levels and an endless mode",
+      "Fold: fold the paper so matching shapes meet and vanish, across 30 levels",
+      "Ten!: box the numbers that add up to 10, with 30 levels and a 2-minute rush"
+    ],
+    tags: ["JavaScript", "Canvas", "Web Audio", "Android", "WebView", "GitHub Actions"]
   }
 ];
 const WORK = PROJECTS.filter(p => p.kind === "work");
@@ -199,7 +219,7 @@ function projectDetail(p) {
   return '<div class="card project">'
     + '<a class="shot" href="' + p.url + '" ' + ext + '><img src="' + p.cover + '" alt="' + p.name + ' preview"></a>'
     + '<div class="pbody">'
-    + '<div class="phead"><img class="logo" src="' + p.icon + '" alt=""><div><b>' + p.name + "</b><span>" + p.tagline + '</span></div><span class="badge">' + p.badge + "</span></div>"
+    + '<div class="phead"><img class="logo" src="' + p.icon + '" alt=""><div><b>' + p.name + ' <a class="stars" data-stars="' + p.id + '" href="' + p.url + '" ' + ext + " hidden></a></b><span>" + p.tagline + '</span></div><span class="badge">' + p.badge + "</span></div>"
     + metrics(p.metrics)
     + "<p>" + p.blurb + "</p>"
     + (p.install ? '<span class="sub">Install</span>' + installBlock(p.install) : "")
@@ -219,13 +239,14 @@ function nowBlock() {
     ["feat", "api", "The REST layer, plus the React admin sitting on it"],
     ["chore", "migrate", "Migrations that land on thousands of live sites unnoticed"],
     ["feat", "altus", "Altus AI, the LLM layer on top of it all"],
-    ["feat", "transtrix", "Transtrix, his own site-migration plugin on WordPress.org"]
+    ["feat", "transtrix", "Transtrix, his own site-migration plugin on WordPress.org"],
+    ["feat", "games", "OpenGameHub, a growing set of open source games"]
   ];
   return '<div class="card nowcard">'
     + '<div class="nowhead"><span class="live"><i class="pulse"></i>On the clock</span>'
     + '<span class="tenure">since Mar 2024 · ' + tenure + "</span></div>"
     + '<div class="nowrole"><b>PHP Developer</b> <span>@ Codewing Solutions</span></div>'
-    + '<div class="prods">' + WORK.concat(PROJECTS[3]).map(p =>
+    + '<div class="prods">' + WORK.concat(PROJECTS.slice(3)).map(p =>
         '<button class="prod" data-ask="Tell me about ' + p.name + '"><img src="' + p.icon + '" alt="">' + p.name + svg("arrow") + "</button>").join("")
     + "</div></div>"
     + '<div class="card term"><div class="tbar"><i></i><i></i><i></i><span>~/work — git log --oneline --since=monday</span></div>'
@@ -306,15 +327,15 @@ const REPLIES = {
   }),
   now: () => ({
     steps: [read("experience.md", "current: Codewing Solutions, since Mar 2024"), run('ls ~/projects --status=live', "2 products live in production")],
-    text: "Since March 2024 he has been a PHP Developer at Codewing Solutions, working on WP Travel Engine and Altus AI. On his own time he builds Transtrix, a site-migration plugin on WordPress.org. Most weeks look like this:",
+    text: "Since March 2024 he has been a PHP Developer at Codewing Solutions, working on WP Travel Engine and Altus AI. On his own time he builds Transtrix, a site-migration plugin on WordPress.org, and runs OpenGameHub, a home for open source games. Most weeks look like this:",
     html: nowBlock(),
-    followUps: ["Tell me about Transtrix", "Tell me about Altus AI", "Why should we hire him?"]
+    followUps: ["Tell me about OpenGameHub", "Tell me about Altus AI", "Why should we hire him?"]
   }),
   projects: () => ({
-    steps: [run("ls ~/projects --group-by=kind", "4 projects found: 2 at work, 2 open source.")],
-    text: "Two products he works on at Codewing Solutions, both live in production, plus two of his own open-source projects. The work side is travel booking: data models, APIs, payments and performance. On his own he built DropBridge, a Rust bridge between AirDrop and Android's Quick Share, and Transtrix, a WordPress migration plugin on WordPress.org.",
-    html: projectRows() + actions([link("WP Travel Engine on WordPress.org", WPORG), link("DropBridge on GitHub", REPO, true), link("Transtrix on WordPress.org", TRANSTRIX, true)]),
-    followUps: ["Tell me about WP Travel Engine", "Tell me about DropBridge", "Tell me about Transtrix"]
+    steps: [run("ls ~/projects --group-by=kind", "5 projects found: 2 at work, 3 open source.")],
+    text: "Two products he works on at Codewing Solutions, both live in production, plus three of his own open-source projects. The work side is travel booking: data models, APIs, payments and performance. On his own he built DropBridge, a Rust bridge between AirDrop and Android's Quick Share; Transtrix, a WordPress migration plugin on WordPress.org; and OpenGameHub, a growing collection of open source games.",
+    html: projectRows() + actions([link("WP Travel Engine on WordPress.org", WPORG), link("DropBridge on GitHub", REPO, true), link("Transtrix on WordPress.org", TRANSTRIX, true), link("OpenGameHub on GitHub", GAMEHUB, true)]),
+    followUps: ["Tell me about WP Travel Engine", "Tell me about Transtrix", "Tell me about OpenGameHub"]
   }),
   wpte: () => ({
     steps: [search("wp travel engine site:wordpress.org", WPTE_HITS), read("projects/wp-travel-engine.md")],
@@ -342,6 +363,13 @@ const REPLIES = {
     text: "Transtrix is his own WordPress plugin on WordPress.org: it moves a whole site to a new host or domain, or carries selected content between sites, with a preview first and an undo after.",
     html: projectDetail(PROJECTS[3]),
     followUps: ["Show me his projects", "Tell me about WP Travel Engine", "How do I reach him?"]
+  }),
+  opengamehub: () => ({
+    steps: [search("opengamehub site:github.com", [site("OpenGameHub – open source games", GAMEHUB, "assets/opengamehub-icon.png")]),
+            run("gh repo list OpenGameHub --topic game", "pic-pop, squish, fold, ten")],
+    text: "OpenGameHub is his open source games organization on GitHub. It is just getting started: the first four games are Pic Pop, Squish, Fold and Ten!, all free to play in the browser or on Android, and many more are on the way.",
+    html: projectDetail(PROJECTS[4]),
+    followUps: ["Tell me about DropBridge", "Show me his projects", "How do I reach him?"]
   }),
   experience: () => ({
     steps: [run("git log --career --graph", CAREER.length + " commits on main")],

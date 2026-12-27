@@ -23,6 +23,9 @@ const cases = {
   "Tell me about Transtrix": "transtrix",
   "can he migrate a wordpress site": "transtrix",
   "what's his wordpress org profile": "contact",
+  "Tell me about OpenGameHub": "opengamehub",
+  "what games has he made": "opengamehub",
+  "what's his github organization": "opengamehub",
   "/nope": "help"
 };
 for (const [q, want] of Object.entries(cases)) assert.equal(classify(q), want, q);
